@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterbath Tile | Boca Raton & Palm Beach Tile & Remodeling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0F1013',
+                        charcoal: '#17191E',
+                        lunar: '#F1F3F7',
+                        champagne: '#D4BE96',
+                        muted: '#9498A1'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F1013;
+            color: #F1F3F7;
+            overflow-x: hidden;
+        }
+
+        /* Continuous horizontal marquee (right-to-left) */
+        @keyframes horizontalMarquee {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .animate-horizontal-marquee {
+            display: flex;
+            flex-direction: row;
+            width: max-content;
+            animation: horizontalMarquee 38s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-horizontal-marquee {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne selection:text-obsidian">
+
+    <!-- Brighter, Grounded Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#181A20]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            <!-- Custom SVG Lunar Crest Logo -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <svg class="w-8 h-8 text-champagne transition-transform duration-700 group-hover:rotate-12" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+                    <path d="M23.5 7.5C16.8 8.9 12 14.8 12 21.8C12 29.8 18.5 36.3 26.5 36.3C28.4 36.3 30.2 35.9 31.8 35.2C29.4 36.9 26.4 38 23.2 38C14.8 38 8 31.2 8 22.8C8 14.9 14.1 8.4 21.8 7.6C22.4 7.5 22.9 7.5 23.5 7.5Z" fill="currentColor"/>
+                    <circle cx="27" cy="14" r="1.2" fill="currentColor"/>
+                </svg>
+                <span class="font-serif tracking-[0.22em] text-sm md:text-base uppercase text-lunar font-medium">Masterbath Tile</span>
+            </a>
+
+            <div class="flex items-center gap-6 md:gap-10">
+                <div class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-lunar/80">
+                    <a href="#services" class="hover:text-champagne transition-colors" data-i18n="nav_services">Services</a>
+                    <a href="#work" class="hover:text-champagne transition-colors" data-i18n="nav_work">Our Work</a>
+                    <a href="#inquire" class="text-champagne hover:text-lunar transition-colors" data-i18n="nav_contact">Contact</a>
+                </div>
+
+                <!-- Language Switcher Button -->
+                <button id="lang-toggle" onclick="toggleLanguage()" 
+                        class="border border-champagne/50 hover:border-champagne bg-champagne/10 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.2em] uppercase text-champagne hover:bg-champagne hover:text-obsidian transition-all duration-300">
+                    ESPAÑOL
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Brighter, Grounded Hero Section -->
+    <header class="relative h-[92vh] min-h-[640px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=2400&q=85" 
+                 alt="Custom Tile and Bathroom Remodeling" 
+                 class="w-full h-full object-cover object-center opacity-65">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#181A20]/55 via-[#0F1013]/35 to-[#0F1013]"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-10">
+            <!-- Minimalist Moon Phase Accent -->
+            <div class="flex items-center justify-center gap-3.5 mb-7">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne/60"></span>
+                <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                </svg>
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne/60"></span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-[0.1em] uppercase text-lunar leading-tight mb-5 drop-shadow-sm" data-i18n="hero_title">
+                Custom Tile &<br>Bathroom Remodeling
+            </h1>
+
+            <p class="text-xs sm:text-sm tracking-[0.28em] uppercase text-champagne font-medium mb-10" data-i18n="hero_sub">
+                Boca Raton • Palm Beach County, FL
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#work" class="w-full sm:w-auto border border-lunar/40 hover:border-champagne bg-obsidian/60 backdrop-blur-sm px-9 py-4 text-xs tracking-[0.22em] uppercase text-lunar hover:text-champagne transition-all duration-300" data-i18n="hero_cta_work">
+                    See Our Work
+                </a>
+                <a href="#inquire" class="w-full sm:w-auto bg-champagne px-9 py-4 text-xs font-medium tracking-[0.22em] uppercase text-obsidian hover:bg-lunar transition-all duration-300" data-i18n="hero_cta_quote">
+                    Get an Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ray-Shaped Top Accent into Services Section -->
+    <div class="relative w-full h-12 md:h-[72px] -mt-12 md:-mt-[72px] z-10 pointer-events-none">
+        <svg class="w-full h-full block" viewBox="0 0 1440 72" preserveAspectRatio="none">
+            <polygon points="0,72 720,2 1440,72" fill="#17191E" />
+            <polyline points="0,72 720,2 1440,72" fill="none" stroke="#D4BE96" stroke-opacity="0.45" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- Grounded Services Section -->
+    <section id="services" class="bg-charcoal py-24 md:py-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-4">
+                <h2 class="font-serif text-3xl md:text-4xl tracking-[0.08em] uppercase text-lunar" data-i18n="srv_heading">Our Services</h2>
+                <p class="text-xs tracking-[0.2em] uppercase text-muted" data-i18n="srv_sub">Licensed • Precision Installation</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+                <!-- Service 1 -->
+                <div class="bg-obsidian p-8 md:p-10 flex flex-col justify-between min-h-[240px] hover:bg-[#14161B] transition-colors duration-300">
+                    <span class="font-serif text-champagne text-base">01</span>
+                    <div>
+                        <h3 class="font-serif text-lg tracking-[0.08em] uppercase text-lunar mb-2.5" data-i18n="srv1_title">Showers & Bathrooms</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed" data-i18n="srv1_desc">Complete bathroom remodels, custom walk-in showers, waterproofing, and niches.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-obsidian p-8 md:p-10 flex flex-col justify-between min-h-[240px] hover:bg-[#14161B] transition-colors duration-300">
+                    <span class="font-serif text-champagne text-base">02</span>
+                    <div>
+                        <h3 class="font-serif text-lg tracking-[0.08em] uppercase text-lunar mb-2.5" data-i18n="srv2_title">Interior Flooring</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed" data-i18n="srv2_desc">Porcelain, marble, natural stone, and large-format tile installation throughout the home.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-obsidian p-8 md:p-10 flex flex-col justify-between min-h-[240px] hover:bg-[#14161B] transition-colors duration-300">
+                    <span class="font-serif text-champagne text-base">03</span>
+                    <div>
+                        <h3 class="font-serif text-lg tracking-[0.08em] uppercase text-lunar mb-2.5" data-i18n="srv3_title">Fireplaces & Feature Walls</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed" data-i18n="srv3_desc">Floor-to-ceiling stone fireplaces, slab surrounds, and custom accent walls.</p>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-obsidian p-8 md:p-10 flex flex-col justify-between min-h-[240px] hover:bg-[#14161B] transition-colors duration-300">
+                    <span class="font-serif text-champagne text-base">04</span>
+                    <div>
+                        <h3 class="font-serif text-lg tracking-[0.08em] uppercase text-lunar mb-2.5" data-i18n="srv4_title">Exterior Tiling</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed" data-i18n="srv4_desc">Patios, lanais, pool decks, and outdoor kitchen tile built for South Florida weather.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ray-Shaped Divider into Our Work Section -->
+    <div class="relative w-full h-12 md:h-[72px] bg-charcoal z-10 pointer-events-none">
+        <svg class="w-full h-full block" viewBox="0 0 1440 72" preserveAspectRatio="none">
+            <polygon points="0,72 720,2 1440,72" fill="#0F1013" />
+            <polyline points="0,72 720,2 1440,72" fill="none" stroke="#D4BE96" stroke-opacity="0.45" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- Our Work Section (Boxless Right-to-Left Continuous Showcase) -->
+    <section id="work" class="bg-obsidian py-20 md:py-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+            <h2 class="font-serif text-3xl md:text-4xl tracking-[0.08em] uppercase text-lunar" data-i18n="work_heading">Our Work</h2>
+            <span class="text-xs tracking-[0.2em] uppercase text-muted" data-i18n="work_hint">Hover to Pause</span>
+        </div>
+
+        <!-- Full-Bleed Boxless Right-to-Left Marquee (Adapts naturally to horizontal & portrait photos) -->
+        <div class="marquee-wrapper w-full overflow-hidden">
+            <div class="animate-horizontal-marquee items-center">
+                <!-- Set 1 -->
+                <div class="flex items-center shrink-0">
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s1.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s2.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s3.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s4.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s5.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s6.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                </div>
+
+                <!-- Set 2 (Duplicate for seamless right-to-left loop) -->
+                <div class="flex items-center shrink-0" aria-hidden="true">
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s1.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s2.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s3.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s4.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s5.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                    <div class="px-3 md:px-5 flex items-center justify-center">
+                        <img src="s6.jpg" alt="" class="h-[300px] sm:h-[380px] md:h-[440px] w-auto max-w-none object-contain">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ray-Shaped Divider into Contact Section -->
+    <div class="relative w-full h-12 md:h-[72px] bg-obsidian z-10 pointer-events-none">
+        <svg class="w-full h-full block" viewBox="0 0 1440 72" preserveAspectRatio="none">
+            <polygon points="0,72 720,2 1440,72" fill="#17191E" />
+            <polyline points="0,72 720,2 1440,72" fill="none" stroke="#D4BE96" stroke-opacity="0.45" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- Call-To-Action / Contact Section -->
+    <section id="inquire" class="relative bg-charcoal py-28 md:py-36 px-6 overflow-hidden">
+        <!-- Subtle Crescent Moon Backdrop -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04]">
+            <svg class="w-[520px] h-[520px] text-lunar" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M58 10C38 14 23 31 23 52C23 76 42 95 66 95C72 95 77 94 82 92C75 97 66 100 56 100C31 100 11 80 11 55C11 32 29 12 52 10H58Z"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center">
+            <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.08em] uppercase text-lunar mb-10 leading-tight" data-i18n="cta_heading">
+                Start Your Project
+            </h2>
+
+            <!-- Prefilled Text / Email Dispatch Form -->
+            <form id="contact-form" onsubmit="event.preventDefault(); sendViaEmail();" class="space-y-6 text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <input type="text" id="lead-name" required placeholder="YOUR NAME" data-i18n-placeholder="ph_name"
+                               class="w-full bg-obsidian/80 border border-white/15 px-4 py-3.5 text-xs tracking-[0.18em] text-lunar placeholder-muted focus:outline-none focus:border-champagne transition-colors">
+                    </div>
+                    <div>
+                        <input type="text" id="lead-city" required placeholder="CITY (BOCA RATON, DELRAY, ETC.)" data-i18n-placeholder="ph_city"
+                               class="w-full bg-obsidian/80 border border-white/15 px-4 py-3.5 text-xs tracking-[0.18em] text-lunar placeholder-muted focus:outline-none focus:border-champagne transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <textarea id="lead-details" rows="3" required placeholder="PROJECT DETAILS (SHOWER, FLOORING, FIREPLACE, PATIO...)" data-i18n-placeholder="ph_details"
+                              class="w-full bg-obsidian/80 border border-white/15 px-4 py-3.5 text-xs tracking-[0.18em] text-lunar placeholder-muted focus:outline-none focus:border-champagne transition-colors"></textarea>
+                </div>
+
+                <!-- Action Buttons: Send via Email, Send via Text (SMS), or Call -->
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <button type="button" onclick="sendViaEmail()" 
+                            class="w-full py-4 bg-champagne text-obsidian font-semibold text-xs tracking-[0.2em] uppercase hover:bg-lunar transition-colors duration-300" data-i18n="btn_email">
+                        Send via Email
+                    </button>
+
+                    <button type="button" onclick="sendViaText()" 
+                            class="w-full py-4 border border-champagne text-champagne font-medium text-xs tracking-[0.2em] uppercase hover:bg-champagne hover:text-obsidian transition-colors duration-300" data-i18n="btn_text">
+                        Send via Text
+                    </button>
+
+                    <!-- Call Button (Update href="tel:+1XXXXXXXXXX" once number is available) -->
+                    <a href="tel:" onclick="if(this.getAttribute('href')==='tel:'){event.preventDefault(); alert(currentLang==='es' ? 'Número de teléfono próximamente. Por favor envíe un correo o mensaje.' : 'Phone number coming soon. Please send an email or text.');}"
+                       class="w-full py-4 border border-white/25 text-lunar font-medium text-xs tracking-[0.2em] uppercase hover:border-lunar text-center transition-colors duration-300 flex items-center justify-center gap-2" data-i18n="btn_call">
+                        Call Us
+                    </a>
+                </div>
+            </form>
+
+            <!-- Direct Email Display -->
+            <div class="mt-12 pt-8 border-t border-white/10 text-xs tracking-[0.2em] uppercase text-muted">
+                <a href="mailto:well.just.jesus@gmail.com" class="hover:text-champagne transition-colors">well.just.jesus@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="py-10 px-6 md:px-12 bg-obsidian border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] tracking-[0.2em] uppercase text-muted">
+        <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-champagne/70"></span>
+            <span data-i18n="footer_left">Masterbath Tile — Licensed & Insured</span>
+        </div>
+        <div>
+            <span>Boca Raton • Palm Beach County, FL</span>
+        </div>
+        <div>
+            <a href="https://bradshawworks.com" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors">
+                Site by Bradshawworks.com
+            </a>
+        </div>
+    </footer>
+
+    <!-- Bilingual Toggle & Prefilled Email / SMS Script -->
+    <script>
+        let currentLang = 'en';
+
+        // Replace with actual phone number when ready (e.g., "+15615550199")
+        const BUSINESS_PHONE = ""; 
+        const BUSINESS_EMAIL = "well.just.jesus@gmail.com";
+
+        const translations = {
+            en: {
+                toggle: "ESPAÑOL",
+                nav_services: "Services",
+                nav_work: "Our Work",
+                nav_contact: "Contact",
+                hero_title: "Custom Tile &<br>Bathroom Remodeling",
+                hero_sub: "Boca Raton • Palm Beach County, FL",
+                hero_cta_work: "See Our Work",
+                hero_cta_quote: "Get an Estimate",
+                srv_heading: "Our Services",
+                srv_sub: "Licensed • Precision Installation",
+                srv1_title: "Showers & Bathrooms",
+                srv1_desc: "Complete bathroom remodels, custom walk-in showers, waterproofing, and niches.",
+                srv2_title: "Interior Flooring",
+                srv2_desc: "Porcelain, marble, natural stone, and large-format tile installation throughout the home.",
+                srv3_title: "Fireplaces & Feature Walls",
+                srv3_desc: "Floor-to-ceiling stone fireplaces, slab surrounds, and custom accent walls.",
+                srv4_title: "Exterior Tiling",
+                srv4_desc: "Patios, lanais, pool decks, and outdoor kitchen tile built for South Florida weather.",
+                work_heading: "Our Work",
+                work_hint: "Hover to Pause",
+                cta_heading: "Start Your Project",
+                ph_name: "YOUR NAME",
+                ph_city: "CITY (BOCA RATON, DELRAY, ETC.)",
+                ph_details: "PROJECT DETAILS (SHOWER, FLOORING, FIREPLACE, PATIO...)",
+                btn_email: "Send via Email",
+                btn_text: "Send via Text",
+                btn_call: "Call Us",
+                footer_left: "Masterbath Tile — Licensed & Insured"
+            },
+            es: {
+                toggle: "ENGLISH",
+                nav_services: "Servicios",
+                nav_work: "Nuestro Trabajo",
+                nav_contact: "Contacto",
+                hero_title: "Instalación de Pisos y<br>Remodelación de Baños",
+                hero_sub: "Boca Raton • Condado de Palm Beach, FL",
+                hero_cta_work: "Ver Proyectos",
+                hero_cta_quote: "Pedir Presupuesto",
+                srv_heading: "Nuestros Servicios",
+                srv_sub: "Licenciados • Instalación de Precisión",
+                srv1_title: "Duchas y Baños",
+                srv1_desc: "Remodelación completa de baños, duchas a medida, impermeabilización y nichos.",
+                srv2_title: "Pisos Interiores",
+                srv2_desc: "Instalación de porcelanato, mármol, piedra natural y losas de gran formato en toda la casa.",
+                srv3_title: "Chimeneas y Paredes",
+                srv3_desc: "Chimeneas revestidas en piedra de piso a techo y paredes decorativas a medida.",
+                srv4_title: "Pisos Exteriores",
+                srv4_desc: "Patios, terrazas, áreas de piscina y cocinas exteriores resistentes al clima de Florida.",
+                work_heading: "Nuestro Trabajo",
+                work_hint: "Pasa el Cursor para Pausar",
+                cta_heading: "Inicia Tu Proyecto",
+                ph_name: "TU NOMBRE",
+                ph_city: "CIUDAD (BOCA RATON, DELRAY, ETC.)",
+                ph_details: "DETALLES DEL PROYECTO (DUCHA, PISOS, CHIMENEA, PATIO...)",
+                btn_email: "Enviar por Correo",
+                btn_text: "Enviar por Mensaje",
+                btn_call: "Llámanos",
+                footer_left: "Masterbath Tile — Con Licencia y Seguro"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+            document.documentElement.lang = currentLang;
+            const dict = translations[currentLang];
+
+            document.getElementById('lang-toggle').textContent = dict.toggle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+        }
+
+        function buildMessageBody() {
+            const name = document.getElementById('lead-name').value.trim() || (currentLang === 'es' ? 'Cliente' : 'Prospective Client');
+            const city = document.getElementById('lead-city').value.trim() || 'Palm Beach County';
+            const details = document.getElementById('lead-details').value.trim() || (currentLang === 'es' ? 'Consulta de remodelación' : 'Tile / Remodeling inquiry');
+
+            if (currentLang === 'es') {
+                return `Hola Masterbath Tile,\n\nNombre: ${name}\nCiudad: ${city}\nDetalles del proyecto: ${details}`;
+            }
+            return `Hi Masterbath Tile,\n\nName: ${name}\nCity: ${city}\nProject Details: ${details}`;
+        }
+
+        function sendViaEmail() {
+            const name = document.getElementById('lead-name').value.trim();
+            const subject = currentLang === 'es' 
+                ? `Solicitud de Presupuesto - ${name || 'Masterbath Tile'}`
+                : `Estimate Request - ${name || 'Masterbath Tile'}`;
+            const body = buildMessageBody();
+            window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function sendViaText() {
+            const body = buildMessageBody();
+            const separator = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+            window.location.href = `sms:${BUSINESS_PHONE}${separator}body=${encodeURIComponent(body)}`;
+        }
+    </script>
+
+</body>
+</html>
