@@ -34,7 +34,7 @@
             overflow-x: hidden;
         }
 
-        /* Continuous horizontal marquee (right-to-left) */
+        /* Continuous horizontal marquee (right-to-left) - Faster on mobile, standard on desktop */
         @keyframes horizontalMarquee {
             0% {
                 transform: translateX(0%);
@@ -47,10 +47,12 @@
             display: flex;
             flex-direction: row;
             width: max-content;
-            animation: horizontalMarquee 38s linear infinite;
+            animation: horizontalMarquee 22s linear infinite;
         }
-        .marquee-wrapper:hover .animate-horizontal-marquee {
-            animation-play-state: paused;
+        @media (min-width: 768px) {
+            .animate-horizontal-marquee {
+                animation-duration: 38s;
+            }
         }
     </style>
 </head>
@@ -191,13 +193,12 @@
 
     <!-- Our Work Section (Boxless Right-to-Left Continuous Showcase) -->
     <section id="work" class="bg-obsidian py-20 md:py-28 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mb-12">
             <h2 class="font-serif text-3xl md:text-4xl tracking-[0.08em] uppercase text-lunar" data-i18n="work_heading">Our Work</h2>
-            <span class="text-xs tracking-[0.2em] uppercase text-muted" data-i18n="work_hint">Hover to Pause</span>
         </div>
 
-        <!-- Full-Bleed Boxless Right-to-Left Marquee (Adapts naturally to horizontal & portrait photos) -->
-        <div class="marquee-wrapper w-full overflow-hidden">
+        <!-- Full-Bleed Boxless Right-to-Left Marquee (Continuous, no pause on hover) -->
+        <div class="w-full overflow-hidden">
             <div class="animate-horizontal-marquee items-center">
                 <!-- Set 1 -->
                 <div class="flex items-center shrink-0">
@@ -358,7 +359,6 @@
                 srv4_title: "Exterior Tiling",
                 srv4_desc: "Patios, lanais, pool decks, and outdoor kitchen tile built for South Florida weather.",
                 work_heading: "Our Work",
-                work_hint: "Hover to Pause",
                 cta_heading: "Start Your Project",
                 ph_name: "YOUR NAME",
                 ph_city: "CITY (BOCA RATON, DELRAY, ETC.)",
@@ -388,7 +388,6 @@
                 srv4_title: "Pisos Exteriores",
                 srv4_desc: "Patios, terrazas, áreas de piscina y cocinas exteriores resistentes al clima de Florida.",
                 work_heading: "Nuestro Trabajo",
-                work_hint: "Pasa el Cursor para Pausar",
                 cta_heading: "Inicia Tu Proyecto",
                 ph_name: "TU NOMBRE",
                 ph_city: "CIUDAD (BOCA RATON, DELRAY, ETC.)",
