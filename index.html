@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1013">
     <title>Masterbath Tile | Boca Raton & Palm Beach Tile & Remodeling</title>
 
     <!-- Primary SEO Meta Tags -->
     <meta name="description" content="Custom tile installation, bathroom remodeling, interior flooring, fireplaces, and exterior tiling in Boca Raton and Palm Beach County, FL.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/">
+    <link rel="canonical" href="https://bradshawworks.github.io/masterbath-tile-fl/">
 
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Masterbath Tile">
     <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="es_US">
     <meta property="og:url" content="https://bradshawworks.github.io/masterbath-tile-fl/">
     <meta property="og:title" content="Masterbath Tile | Boca Raton & Palm Beach Tile & Remodeling">
     <meta property="og:description" content="Custom showers, interior & exterior tile, fireplaces, and bathroom remodeling across Boca Raton and Palm Beach County, FL.">
-    <!-- Replace with a full https:// URL to a 1200x630 image (e.g., https://bradshawworks.github.io/masterbath-tile-fl/s1.jpg) -->
     <meta property="og:image" content="https://bradshawworks.github.io/masterbath-tile-fl/s1.jpg">
+    <meta property="og:image:secure_url" content="https://bradshawworks.github.io/masterbath-tile-fl/s1.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Masterbath Tile custom tile and bathroom remodeling in Boca Raton and Palm Beach County">
@@ -28,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Masterbath Tile | Boca Raton & Palm Beach Tile & Remodeling">
     <meta name="twitter:description" content="Custom showers, interior & exterior tile, fireplaces, and bathroom remodeling across Boca Raton and Palm Beach County, FL.">
-    <meta name="twitter:image" content="https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/s1.jpg">
+    <meta name="twitter:image" content="https://bradshawworks.github.io/masterbath-tile-fl/s1.jpg">
 
     <!-- Local Business Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -107,6 +109,7 @@
             display: flex;
             flex-direction: row;
             width: max-content;
+            will-change: transform;
             animation: horizontalMarquee 22s linear infinite;
         }
         @media (min-width: 768px) {
@@ -359,8 +362,8 @@
                         Send via Text
                     </button>
 
-                    <!-- Call Button (Update href="tel:+1XXXXXXXXXX" once number is available) -->
-                    <a href="tel:" onclick="if(this.getAttribute('href')==='tel:'){event.preventDefault(); alert(currentLang==='es' ? 'Número de teléfono próximamente. Por favor envíe un correo o mensaje.' : 'Phone number coming soon. Please send an email or text.');}"
+                    <!-- Call Button (Populated automatically when BUSINESS_PHONE is set in JS) -->
+                    <a id="call-btn" href="tel:" onclick="handleCallClick(event)"
                        class="w-full py-4 border border-white/25 text-lunar font-medium text-xs tracking-[0.2em] uppercase hover:border-lunar text-center transition-colors duration-300 flex items-center justify-center gap-2" data-i18n="btn_call">
                         Call Us
                     </a>
@@ -398,6 +401,10 @@
         const BUSINESS_PHONE = ""; 
         const BUSINESS_EMAIL = "well.just.jesus@gmail.com";
 
+        if (BUSINESS_PHONE) {
+            document.getElementById('call-btn').setAttribute('href', `tel:${BUSINESS_PHONE}`);
+        }
+
         const translations = {
             en: {
                 toggle: "ESPAÑOL",
@@ -426,7 +433,8 @@
                 btn_email: "Send via Email",
                 btn_text: "Send via Text",
                 btn_call: "Call Us",
-                footer_left: "Masterbath Tile — Licensed & Insured"
+                footer_left: "Masterbath Tile — Licensed & Insured",
+                phone_pending: "Phone number coming soon. Please send an email or message."
             },
             es: {
                 toggle: "ENGLISH",
@@ -455,7 +463,8 @@
                 btn_email: "Enviar por Correo",
                 btn_text: "Enviar por Mensaje",
                 btn_call: "Llámanos",
-                footer_left: "Masterbath Tile — Con Licencia y Seguro"
+                footer_left: "Masterbath Tile — Con Licencia y Seguro",
+                phone_pending: "Número de teléfono próximamente. Por favor envíe un correo o mensaje."
             }
         };
 
@@ -478,9 +487,9 @@
         }
 
         function buildMessageBody() {
-            const name = document.getElementById('lead-name').value.trim() || (currentLang === 'es' ? 'Cliente' : 'Prospective Client');
-            const city = document.getElementById('lead-city').value.trim() || 'Palm Beach County';
-            const details = document.getElementById('lead-details').value.trim() || (currentLang === 'es' ? 'Consulta de remodelación' : 'Tile / Remodeling inquiry');
+            const name = document.getElementById('lead-name').value.trim();
+            const city = document.getElementById('lead-city').value.trim();
+            const details = document.getElementById('lead-details').value.trim();
 
             if (currentLang === 'es') {
                 return `Hola Masterbath Tile,\n\nNombre: ${name}\nCiudad: ${city}\nDetalles del proyecto: ${details}`;
@@ -489,18 +498,35 @@
         }
 
         function sendViaEmail() {
+            const form = document.getElementById('contact-form');
+            if (!form.reportValidity()) return;
+
             const name = document.getElementById('lead-name').value.trim();
             const subject = currentLang === 'es' 
-                ? `Solicitud de Presupuesto - ${name || 'Masterbath Tile'}`
-                : `Estimate Request - ${name || 'Masterbath Tile'}`;
+                ? `Solicitud de Presupuesto - ${name}`
+                : `Estimate Request - ${name}`;
             const body = buildMessageBody();
             window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
         function sendViaText() {
+            if (!BUSINESS_PHONE) {
+                alert(translations[currentLang].phone_pending);
+                return;
+            }
+            const form = document.getElementById('contact-form');
+            if (!form.reportValidity()) return;
+
             const body = buildMessageBody();
             const separator = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
             window.location.href = `sms:${BUSINESS_PHONE}${separator}body=${encodeURIComponent(body)}`;
+        }
+
+        function handleCallClick(event) {
+            if (!BUSINESS_PHONE) {
+                event.preventDefault();
+                alert(translations[currentLang].phone_pending);
+            }
         }
     </script>
 
